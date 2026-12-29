@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import SectionHeading from "../shared/SectionHeading";
-import Reveal from "../shared/Reveal";
-import { trackPointer } from "../shared/pointer";
-import jamyoImage from "../../assets/images/projects/jamyo.jpg";
-import studentRegistrationImage from "../../assets/images/projects/student-registration.jpg";
+import { uncoverPileItem, usePile } from "../shared/usePile";
+import jamyoImage from "../../assets/images/projects/jamyo.webp";
 import fixitupDashboardImage from "../../assets/images/projects/ondemand1.png";
 import fixitupSignInImage from "../../assets/images/projects/ondemand2.jpeg";
-import e2eimage from "../../assets/images/projects/e2e.jpg";
+import e2eimage from "../../assets/images/projects/e2e.webp";
 
 // To show a screenshot for a project, drop the image in
 // src/assets/images/projects/, import it above and set `image`.
-// Projects without one get an illustrated placeholder.
+// For mobile apps, list phone screenshots under `screens` instead.
 const projects = [
   {
     title: "Enrollment To Exit (E2E) — Learning Management System",
@@ -58,194 +57,102 @@ const projects = [
     ],
     github: "https://github.com/Shivean/On-Demand-Service-Platform",
   },
-  {
-    title: "Student Registration System",
-    description:
-      "A basic web-based form that allows students to register for courses, view their details, and also edit and delete the records",
-    technologies: [".NET", "SQL Server", "React"],
-    type: "Personal Work",
-    image: studentRegistrationImage,
-    imageAlt: "Multi-step student registration form showing the personal information step",
-    url: "student-registration",
-    github: "https://github.com/deeya-pandey/student-registration-form",
-  },
-
 ];
 
-const filters = ["All", "Professional Work", "Academic Work", "Personal Work"];
+const filters = ["All", "Professional Work", "Academic Work"];
 
-function BrowserFrame({ url, children }) {
-  return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-glow transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1">
-      <div className="flex items-center gap-1.5 border-b border-border bg-secondary/70 px-3.5 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-        <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-        <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-        <span className="ml-3 flex-1 truncate rounded-md border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
-          https://{url}
-        </span>
-      </div>
-      <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-        {children}
-      </div>
-    </div>
-  );
-}
-
-/** Stylised dashboard drawn in markup, for work that can't be screenshotted. */
-function DashboardPlaceholder() {
-  const bars = [42, 68, 54, 82, 61, 90, 73];
-
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 flex gap-3 bg-gradient-to-br from-secondary via-card to-secondary p-4 transition-transform duration-700 group-hover:scale-[1.03]"
-    >
-      <div className="hidden w-1/5 flex-col gap-2 rounded-lg bg-card/80 p-3 shadow-sm sm:flex">
-        <span className="mb-2 h-3 w-3/4 rounded bg-primary/70" />
-        {[0, 1, 2, 3, 4].map((row) => (
-          <span
-            key={row}
-            className={`h-2 rounded ${row === 1 ? "bg-primary/60" : "bg-border"}`}
-          />
-        ))}
-      </div>
-
-      <div className="flex flex-1 flex-col gap-3">
-        <div className="grid grid-cols-3 gap-3">
-          {["bg-primary/70", "bg-primary/45", "bg-primary/25"].map((tone) => (
-            <div key={tone} className="rounded-lg bg-card/80 p-3 shadow-sm">
-              <span className="block h-1.5 w-1/2 rounded bg-border" />
-              <span className={`mt-2 block h-3 w-3/4 rounded ${tone}`} />
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-1 items-end gap-2 rounded-lg bg-card/80 p-4 shadow-sm">
-          {bars.map((height, index) => (
-            <span
-              key={index}
-              className="flex-1 origin-bottom rounded-t bg-primary/60 transition-transform duration-500 group-hover:scale-y-110"
-              style={{ height: `${height}%`, transitionDelay: `${index * 40}ms` }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <span className="absolute bottom-4 right-4 rounded-full border border-border bg-card/90 px-3 py-1 font-mono text-[11px] text-muted-foreground backdrop-blur">
-        Internal system · preview unavailable
-      </span>
-    </div>
-  );
-}
-
-const expandIcon = (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="h-4 w-4"
-  >
-    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-  </svg>
-);
-
-function HoverLabel({ children }) {
-  return (
-    <span className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/45 via-transparent to-transparent pb-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-      <span className="inline-flex translate-y-2 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[13px] font-medium text-slate-900 shadow-lg backdrop-blur transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-y-0">
-        {expandIcon}
-        {children}
-      </span>
-    </span>
-  );
-}
-
-/** Mobile app screenshots shown as two tilted phones. */
-function PhoneScreens({ screens }) {
-  const tilts = [
-    "-rotate-6 group-hover:-rotate-2",
-    "rotate-6 group-hover:rotate-2",
-  ];
-
-  return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary shadow-glow">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(70% 60% at 50% 100%, var(--site-halo), transparent 70%)",
-        }}
-      />
-      <div aria-hidden="true" className="dot-grid absolute inset-0" />
-
-      <div className="absolute inset-0 flex items-center justify-center gap-5 sm:gap-8">
-        {screens.map((screen, index) => (
-          <div
-            key={screen.src}
-            className={`h-[84%] overflow-hidden rounded-[1.4rem] border-[5px] border-neutral-900 bg-neutral-900 shadow-2xl transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-2 ${tilts[index % 2]}`}
-            style={{ aspectRatio: "258 / 560" }}
-          >
-            <img
-              src={screen.src}
-              alt={screen.alt}
-              loading="lazy"
-              className="h-full w-full rounded-[1rem] object-cover object-top"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/** Clickable screenshot, or a pair of phone screens for mobile apps. */
 function ProjectPreview({ project, onOpen }) {
-  if (project.screens) {
-    return (
-      <button
-        type="button"
-        onClick={() => onOpen(project)}
-        className="group relative block w-full rounded-xl text-left"
-        aria-label={`Open screenshots of ${project.title}`}
-      >
-        <PhoneScreens screens={project.screens} />
-        <HoverLabel>View screens</HoverLabel>
-      </button>
-    );
-  }
-
-  if (!project.image) {
-    return (
-      <div className="group">
-        <BrowserFrame url={project.url}>
-          <DashboardPlaceholder />
-        </BrowserFrame>
-      </div>
-    );
-  }
-
   return (
     <button
       type="button"
       onClick={() => onOpen(project)}
-      className="group block w-full rounded-xl text-left"
-      aria-label={`Open full screenshot of ${project.title}`}
+      aria-label={`Open ${project.screens ? "screenshots" : "full screenshot"} of ${project.title}`}
+      className="project-media block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md border border-border bg-secondary transition-colors duration-200 hover:border-border-strong"
     >
-      <BrowserFrame url={project.url}>
+      {project.screens ? (
+        <span className="project-shot flex h-full items-start justify-center gap-5 pt-8 sm:gap-8">
+          {project.screens.map((screen) => (
+            <img
+              key={screen.src}
+              src={screen.src}
+              alt={screen.alt}
+              loading="lazy"
+              className="project-phone w-[32%] rounded-lg border border-border"
+            />
+          ))}
+        </span>
+      ) : (
         <img
           src={project.image}
           alt={project.imageAlt}
           loading="lazy"
-          className="screenshot-pan h-full w-full"
+          className="project-shot h-full w-full object-cover object-top"
         />
-        <HoverLabel>View full page</HoverLabel>
-      </BrowserFrame>
+      )}
     </button>
+  );
+}
+
+function ProjectHeading({ project }) {
+  return (
+    <div>
+      <p className="text-[0.9375rem] text-primary">{project.type}</p>
+      <h3 className="mt-2 text-[1.75rem] font-normal leading-[1.15] tracking-[-0.02em] md:text-[2.125rem]">
+        {project.title}
+      </h3>
+    </div>
+  );
+}
+
+function ProjectDetails({ project, onOpen }) {
+  const linkStyle =
+    "cursor-pointer underline decoration-border-strong decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-primary hover:decoration-primary";
+
+  return (
+    <div>
+      <p className="leading-[1.7] text-muted-foreground">{project.description}</p>
+
+      {project.contributions ? (
+        <div className="mt-5">
+          <h4 className="font-sans text-[0.9375rem] font-medium tracking-normal">
+            My contributions
+          </h4>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-relaxed text-muted-foreground marker:text-primary">
+            {project.contributions.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <dl className="mt-6 grid grid-cols-[5rem_minmax(0,1fr)] gap-y-1.5 text-[0.9375rem]">
+        <dt className="text-muted-foreground">Built with</dt>
+        <dd>{project.technologies.join(", ")}</dd>
+        {project.url ? (
+          <>
+            <dt className="text-muted-foreground">Site</dt>
+            <dd className="break-words">{project.url}</dd>
+          </>
+        ) : null}
+      </dl>
+
+      <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-[0.9375rem] font-medium">
+        <button type="button" onClick={() => onOpen(project)} className={linkStyle}>
+          {project.screens ? "View screens" : "View full page"}
+        </button>
+        {project.github ? (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            className={linkStyle}
+          >
+            Source code
+          </a>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
@@ -274,7 +181,7 @@ function Lightbox({ project, onClose }) {
         <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3">
           <div className="min-w-0">
             <p className="eyebrow text-[11px]">{project.type}</p>
-            <p className="mt-0.5 truncate font-display font-semibold tracking-[-0.01em]">
+            <p className="mt-0.5 truncate font-semibold tracking-[-0.01em]">
               {project.title}
             </p>
           </div>
@@ -322,13 +229,29 @@ function Lightbox({ project, onClose }) {
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [openProject, setOpenProject] = useState(null);
+  const pileRef = usePile(activeFilter);
+
+  const changeFilter = (filter) => {
+    if (filter === activeFilter) return;
+    const apply = () => setActiveFilter(filter);
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!document.startViewTransition || reducedMotion) {
+      apply();
+      return;
+    }
+    // Matching view-transition-names let kept projects glide to their new spot.
+    document.startViewTransition(() => flushSync(apply));
+  };
 
   const visibleProjects = projects.filter(
     (project) => activeFilter === "All" || project.type === activeFilter,
   );
 
   return (
-    <section id="projects" className="section-block section-divider">
+    <section className="section-block">
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading index="04" eyebrow="PROJECTS" title="Selected Work" />
@@ -336,7 +259,7 @@ export default function Projects() {
           <div
             role="group"
             aria-label="Filter projects"
-            className="flex w-full gap-0.5 overflow-x-auto rounded-xl border border-border bg-secondary/70 p-1 [scrollbar-width:none] sm:w-auto"
+            className="flex flex-wrap gap-x-6 gap-y-1"
           >
             {filters.map((filter) => {
               const count =
@@ -350,150 +273,53 @@ export default function Projects() {
                   key={filter}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setActiveFilter(filter)}
-                  className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 sm:px-3.5 ${
+                  onClick={() => changeFilter(filter)}
+                  className={`relative cursor-pointer py-2 text-[0.9375rem] font-medium transition-colors duration-200 ${
                     isActive
-                      ? "bg-card text-foreground shadow-soft ring-1 ring-border"
+                      ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {filter.replace(" Work", "")}
-                  <span
-                    className={`ml-1.5 font-mono text-[11px] ${
-                      isActive ? "text-primary" : "opacity-60"
-                    }`}
-                  >
+                  <span className="ml-1.5 text-sm font-normal text-muted-foreground">
                     {count}
                   </span>
+                  {isActive ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
+                      style={{ viewTransitionName: "filter-underline" }}
+                    />
+                  ) : null}
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-10 space-y-6 md:mt-12 md:space-y-8">
-          {visibleProjects.map((project, index) => {
-            const number = projects.indexOf(project) + 1;
-            const isFlipped = index % 2 === 1;
-
-            return (
-              <Reveal
-                as="article"
-                key={project.title}
-                delay={index * 80}
-                onPointerMove={trackPointer}
-                className="spotlight card group/card overflow-hidden rounded-2xl p-4 hover:border-border-strong hover:shadow-glow sm:p-6 lg:p-8"
-              >
-                <div className="grid gap-7 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12">
-                  <div className={isFlipped ? "lg:order-2" : undefined}>
-                    <ProjectPreview project={project} onOpen={setOpenProject} />
-                  </div>
-
-                  <div className="px-1 pb-1 sm:px-0 sm:pb-0">
-                    <div className="flex items-center justify-between gap-4">
-                      <p className="eyebrow">
-                        <span aria-hidden="true" className="h-px w-5 bg-primary/50" />
-                        {project.type}
-                      </p>
-                      <span
-                        aria-hidden="true"
-                        className="select-none font-mono text-xs text-muted-foreground transition-colors duration-300 group-hover/card:text-primary"
-                      >
-                        {String(number).padStart(2, "0")}
-                      </span>
+        <div ref={pileRef} onFocus={uncoverPileItem} className="pile mt-10 md:mt-12">
+          {visibleProjects.map((project, index) => (
+            <article
+              key={project.title}
+              className="pile-item"
+              style={{
+                "--pile-index": index,
+                viewTransitionName: `project-${projects.indexOf(project)}`,
+              }}
+            >
+              <div className="pile-panel">
+                <div className="grid w-full gap-x-10 gap-y-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
+                  <ProjectPreview project={project} onOpen={setOpenProject} />
+                  <div>
+                    <ProjectHeading project={project} />
+                    <div className="mt-4">
+                      <ProjectDetails project={project} onOpen={setOpenProject} />
                     </div>
-
-                    <h3 className="mt-4 text-[1.5rem] font-semibold leading-[1.2] tracking-[-0.02em] md:text-[1.75rem]">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-4 text-[0.9875rem] leading-[1.7] text-muted-foreground md:text-base">
-                      {project.description}
-                    </p>
-
-                    {project.contributions ? (
-                      <div className="mt-6">
-                        <p className="eyebrow text-[11px] text-muted-foreground">
-                          My contributions
-                        </p>
-                        <ul className="mt-3 space-y-2">
-                          {project.contributions.map((item) => (
-                            <li
-                              key={item}
-                              className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-                            >
-                              <span
-                                aria-hidden="true"
-                                className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-primary"
-                              />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-
-                    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technology stack">
-                      {project.technologies.map((technology) => (
-                        <li key={technology} className="chip">
-                          {technology}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {project.github || project.image || project.screens ? (
-                      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5">
-                        {project.image || project.screens ? (
-                          <button
-                            type="button"
-                            onClick={() => setOpenProject(project)}
-                            className="group/link inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors duration-200 hover:text-primary"
-                          >
-                            <svg
-                              aria-hidden="true"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="h-4 w-4"
-                            >
-                              <rect x="3" y="3" width="18" height="18" rx="2" />
-                              <circle cx="9" cy="9" r="2" />
-                              <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
-                            </svg>
-                            <span className="link-underline pb-px">Preview</span>
-                          </button>
-                        ) : null}
-
-                        {project.github ? (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="group/link inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors duration-200 hover:text-primary"
-                          >
-                            <span className="link-underline pb-px">Source code</span>
-                            <svg
-                              aria-hidden="true"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              className="h-4 w-4 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                            >
-                              <path d="M7 17 17 7M7 7h10v10" />
-                            </svg>
-                          </a>
-                        ) : null}
-                      </div>
-                    ) : null}
                   </div>
                 </div>
-              </Reveal>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 

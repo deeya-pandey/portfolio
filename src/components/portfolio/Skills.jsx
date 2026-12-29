@@ -1,29 +1,62 @@
 import SectionHeading from "../shared/SectionHeading";
-import Reveal from "../shared/Reveal";
-import { trackPointer } from "../shared/pointer";
+import dotnetIcon from "../../assets/icons/dotnet.svg";
+import csharpIcon from "../../assets/icons/csharp.svg";
+import aspnetIcon from "../../assets/icons/aspnet.svg";
+import reactIcon from "../../assets/icons/react.svg";
+import nextjsIcon from "../../assets/icons/nextjs.svg";
+import javascriptIcon from "../../assets/icons/javascript.svg";
+import typescriptIcon from "../../assets/icons/typescript.svg";
+import htmlIcon from "../../assets/icons/html.svg";
+import cssIcon from "../../assets/icons/css.svg";
+import sqlserverIcon from "../../assets/icons/sqlserver.svg";
+import postgresqlIcon from "../../assets/icons/postgresql.svg";
+import gitIcon from "../../assets/icons/git.svg";
+import azuredevopsIcon from "../../assets/icons/azuredevops.svg";
+import linuxIcon from "../../assets/icons/linux.svg";
+import dockerIcon from "../../assets/icons/docker.svg";
 
+// `mono` marks black logos, which are inverted to stay visible on the dark page.
 const skillGroups = [
   {
     category: "Backend",
-    skills: [".NET", "C#", "ASP.NET Core"],
+    skills: [
+      { name: ".NET", icon: dotnetIcon },
+      { name: "C#", icon: csharpIcon },
+      { name: "ASP.NET Core", icon: aspnetIcon },
+    ],
   },
   {
     category: "Frontend",
-    skills: ["React", "Next.js", "JavaScript", "TypeScript", "HTML", "CSS"],
+    skills: [
+      { name: "React", icon: reactIcon },
+      { name: "Next.js", icon: nextjsIcon, mono: true },
+      { name: "JavaScript", icon: javascriptIcon },
+      { name: "TypeScript", icon: typescriptIcon },
+      { name: "HTML", icon: htmlIcon },
+      { name: "CSS", icon: cssIcon },
+    ],
   },
   {
     category: "Databases",
-    skills: ["SQL Server", "PostgreSQL"],
+    skills: [
+      { name: "SQL Server", icon: sqlserverIcon },
+      { name: "PostgreSQL", icon: postgresqlIcon },
+    ],
   },
   {
     category: "Tools & Infrastructure",
-    skills: ["Git", "Azure DevOps", "Linux", "Docker"],
+    skills: [
+      { name: "Git", icon: gitIcon },
+      { name: "Azure DevOps", icon: azuredevopsIcon },
+      { name: "Linux", icon: linuxIcon, mono: true },
+      { name: "Docker", icon: dockerIcon },
+    ],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-block section-divider">
+    <section className="section-block">
       <div className="container-page">
         <SectionHeading
           index="02"
@@ -31,39 +64,38 @@ export default function Skills() {
           title="Technologies I Work With"
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-          {skillGroups.map((group, index) => (
-            <Reveal
-              as="article"
+        <dl className="skills mt-10 border-t border-border md:mt-12">
+          {skillGroups.map((group) => (
+            <div
               key={group.category}
-              delay={index * 70}
-              onPointerMove={trackPointer}
-              className="spotlight card card-hover group flex flex-col p-6"
+              className="grid gap-x-12 gap-y-3 border-b border-border py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:items-center"
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-xs text-muted-foreground transition-colors duration-200 group-hover:text-primary">
-                  0{index + 1}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-px flex-1 bg-border transition-colors duration-300 group-hover:bg-primary/40"
-                />
-              </div>
-
-              <h3 className="mt-4 text-lg font-semibold tracking-[-0.015em]">
+              <dt className="text-[0.9375rem] text-muted-foreground">
                 {group.category}
-              </h3>
-
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <li key={skill} className="chip">
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+              </dt>
+              <dd>
+                {/* Padding, not gaps, so hover never drops out between items. */}
+                <ul className="-mx-3 flex flex-wrap text-lg font-medium tracking-[-0.015em] md:text-xl">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="skill flex items-center gap-2.5 px-3 py-2"
+                    >
+                      <img
+                        src={skill.icon}
+                        alt=""
+                        width="28"
+                        height="28"
+                        className={`skill-icon h-7 w-7 ${skill.mono ? "skill-icon-mono" : ""}`}
+                      />
+                      {skill.name}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

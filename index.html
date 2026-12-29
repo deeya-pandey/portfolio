@@ -8,8 +8,7 @@
       name="description"
       content="Deeya Pandey — Junior .NET Developer from Nepal building practical web applications with .NET, C#, React, Next.js and SQL Server."
     />
-    <meta name="theme-color" content="#0d7a52" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#070c0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#171717" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Deeya Pandey — .NET Developer" />
@@ -17,33 +16,141 @@
       property="og:description"
       content="Junior .NET Developer from Nepal building practical web applications."
     />
+    <meta property="og:image" content="https://deeyapandey.com.np/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Deeya Pandey, .NET Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..500&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+      id="fonts"
     />
 
-    <script>
-      // Applied before paint so the first frame is never the wrong theme.
-      (function () {
-        var stored = localStorage.getItem("theme");
-        var isDark =
-          stored === "dark" ||
-          (stored !== "light" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-        if (isDark) document.documentElement.classList.add("dark");
-
-        // Gates the scroll-reveal hidden state on JS actually running.
-        document.documentElement.classList.add("js");
-      })();
-    </script>
-
     <title>Deeya Pandey — .NET Developer</title>
+
+    <!-- Inline, with web fonts loaded above without blocking, so the opening
+         name paints straight away. -->
+    <style>
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        overflow: hidden;
+        touch-action: none;
+        color: #f5f5f0;
+      }
+      /* Fallback only: src/intro.js normally takes over well before this. */
+      .intro-backdrop {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #242424;
+        animation: intro-lift 600ms cubic-bezier(0.76, 0, 0.24, 1) 6s forwards;
+      }
+      .intro-name {
+        display: flex;
+        gap: 0.24em;
+        margin: 0;
+        white-space: nowrap;
+        font: 400 clamp(2.875rem, 10vw, 7rem) / 1.2 "Newsreader", Georgia, serif;
+        letter-spacing: -0.035em;
+      }
+      .intro-part {
+        position: relative;
+      }
+      .intro-greeting {
+        position: absolute;
+        bottom: 100%;
+        left: 0.1em;
+        margin: 0;
+        overflow: hidden;
+        font: 500 max(1.125rem, 0.28em) / 1.4 "Hanken Grotesk", sans-serif;
+        letter-spacing: -0.01em;
+        color: #84977a;
+      }
+      .intro-word {
+        overflow: hidden;
+        padding-block: 0.1em;
+      }
+      .intro-greeting span,
+      .intro-word span {
+        display: inline-block;
+        animation: intro-name 550ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        animation-delay: calc(250ms + var(--i, -6.25) * 40ms);
+      }
+      .intro-wait :is(.intro-greeting, .intro-word) span {
+        animation-play-state: paused;
+      }
+      @keyframes intro-name {
+        from {
+          opacity: 0;
+          transform: translateY(110%) rotate(8deg);
+        }
+      }
+      @keyframes intro-lift {
+        to {
+          transform: translateY(-100%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .intro {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div class="intro" aria-hidden="true">
+      <div class="intro-backdrop">
+        <div class="intro-name">
+          <div class="intro-part">
+            <p class="intro-greeting"><span>Hi, I am</span></p>
+            <div class="intro-word"><span style="--i: 0">D</span><span style="--i: 1">e</span><span style="--i: 2">e</span><span style="--i: 3">y</span><span style="--i: 4">a</span></div>
+          </div>
+          <div class="intro-part">
+            <div class="intro-word"><span style="--i: 5">P</span><span style="--i: 6">a</span><span style="--i: 7">n</span><span style="--i: 8">d</span><span style="--i: 9">e</span><span style="--i: 10">y</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Starts the name; src/intro.js continues the opening from there.
+      (function () {
+        var root = document.documentElement;
+        var intro = document.querySelector(".intro");
+        // Links straight to a section skip the opening too.
+        if (
+          window.location.hash ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          intro.remove();
+          return;
+        }
+        root.classList.add("intro-active", "intro-wait");
+
+        // Start once the name's font is ready, or after 800ms regardless.
+        var start = function () {
+          root.classList.remove("intro-wait");
+        };
+        window.setTimeout(start, 800);
+        document.getElementById("fonts").addEventListener("load", function () {
+          document.fonts.load('400 1em "Newsreader"').then(start, start);
+        });
+
+        intro.addEventListener("animationend", function (event) {
+          if (event.animationName !== "intro-lift") return;
+          intro.remove();
+          root.classList.remove("intro-active");
+        });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

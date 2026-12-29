@@ -1,6 +1,4 @@
 import SectionHeading from "../shared/SectionHeading";
-import Reveal from "../shared/Reveal";
-import { trackPointer } from "../shared/pointer";
 
 const roles = [
   {
@@ -21,85 +19,40 @@ const roles = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-block section-divider">
+    <section className="section-block">
       <div className="container-page">
         <SectionHeading index="03" eyebrow="EXPERIENCE" title="Experience" />
 
-        <ol className="mt-10 space-y-6 md:mt-12">
+        <ol className="mt-10 border-t border-border md:mt-12">
           {roles.map((role) => (
-            <Reveal
-              as="li"
+            <li
               key={`${role.title}-${role.company}`}
-              className="relative pl-7 md:pl-10"
+              className="grid gap-x-12 gap-y-6 border-b border-border py-8 md:grid-cols-[14rem_minmax(0,1fr)] md:py-10"
             >
-              <span
-                aria-hidden="true"
-                className="absolute left-[4px] top-0 h-full w-px bg-gradient-to-b from-primary/60 via-border to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-8 h-[9px] w-[9px] rounded-full bg-primary ring-4 ring-background"
-              />
+              <div className="text-[0.9375rem] leading-relaxed">
+                <p className="font-medium">{role.company}</p>
+                <p className="text-muted-foreground">{role.location}</p>
+                {role.current ? (
+                  <p className="mt-2 text-primary">Current role</p>
+                ) : null}
+              </div>
 
-              <article
-                onPointerMove={trackPointer}
-                className="spotlight card card-hover p-6 md:p-8"
-              >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold tracking-[-0.015em] md:text-[1.375rem]">
-                      {role.title}
-                    </h3>
-                    <p className="mt-1.5 text-[0.9375rem]">
-                      <span className="font-medium text-primary">
-                        {role.company}
-                      </span>
-                      <span className="text-muted-foreground">
-                        {" "}
-                        · {role.location}
-                      </span>
-                    </p>
-                  </div>
-
-                  {role.current ? (
-                    <span className="chip chip-accent shrink-0 gap-2 self-start rounded-full">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-50" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-                      </span>
-                      Current
-                    </span>
-                  ) : null}
-                </div>
-
-                <p className="mt-6 max-w-3xl border-t border-border pt-6 text-[1.0625rem] leading-relaxed text-foreground/85">
+              <div className="max-w-[44rem]">
+                <h3 className="text-[1.75rem] font-normal leading-[1.15] tracking-[-0.02em] md:text-[2.125rem]">
+                  {role.title}
+                </h3>
+                <p className="mt-4 text-[1.0625rem] leading-[1.7]">
                   {role.summary}
                 </p>
-
-                <ul className="mt-5 grid gap-x-10 gap-y-3 md:grid-cols-2">
+                <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-primary">
                   {role.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted-foreground"
-                    >
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="mt-[0.3rem] h-3.5 w-3.5 shrink-0 text-primary"
-                      >
-                        <path d="m5 12 5 5L20 7" />
-                      </svg>
+                    <li key={highlight} className="pl-1">
                       {highlight}
                     </li>
                   ))}
                 </ul>
-              </article>
-            </Reveal>
+              </div>
+            </li>
           ))}
         </ol>
       </div>

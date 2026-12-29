@@ -1,13 +1,30 @@
-import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
+import SheetStack from "../components/layout/SheetStack";
 
 import Hero from "../components/portfolio/Hero";
-import TechMarquee from "../components/portfolio/TechMarquee";
+import AtAGlance from "../components/portfolio/AtAGlance";
 import About from "../components/portfolio/About";
 import Skills from "../components/portfolio/Skills";
 import Experience from "../components/portfolio/Experience";
 import Projects from "../components/portfolio/Projects";
 import Contact from "../components/portfolio/Contact";
+
+const sheets = [
+  {
+    id: "home",
+    content: (
+      <>
+        <Hero />
+        <AtAGlance />
+      </>
+    ),
+  },
+  { id: "about", content: <About /> },
+  { id: "skills", content: <Skills /> },
+  { id: "experience", content: <Experience /> },
+  { id: "projects", content: <Projects /> },
+  { id: "contact", content: <Contact /> },
+];
 
 export default function Home() {
   return (
@@ -19,17 +36,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <Navbar />
-
-      <main id="main">
-        <Hero />
-        <TechMarquee />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
-      </main>
+      <SheetStack sheets={sheets} />
 
       <Footer />
     </>

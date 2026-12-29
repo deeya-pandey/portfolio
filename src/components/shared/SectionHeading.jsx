@@ -7,7 +7,7 @@ export default function SectionHeading({ index, eyebrow, title, description }) {
         {eyebrow}
       </p>
 
-      <h2 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[2.5rem] lg:text-[2.75rem]">
+      <h2 className="mt-4 text-[2.5rem] font-normal leading-[1.05] tracking-[-0.03em] sm:text-[3rem] lg:text-[3.5rem]">
         {title}
       </h2>
 

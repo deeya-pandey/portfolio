@@ -1,9 +1,9 @@
 const base =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-[0.625rem] px-5 text-sm font-medium tracking-[-0.005em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium tracking-[-0.005em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
 
 const variants = {
   primary:
-    "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.12)] hover:bg-primary-strong hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_20px_-8px_var(--site-primary)]",
+    "bg-primary text-primary-foreground hover:bg-primary-strong",
   outline:
     "border border-border bg-card text-foreground shadow-soft hover:border-border-strong hover:bg-secondary",
   ghost:

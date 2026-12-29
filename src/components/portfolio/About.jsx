@@ -1,17 +1,15 @@
 import SectionHeading from "../shared/SectionHeading";
-import Reveal from "../shared/Reveal";
-import { trackPointer } from "../shared/pointer";
 
 const exploring = ["Linux", "Docker", "Azure", "DevOps"];
 
 export default function About() {
   return (
-    <section id="about" className="section-block">
+    <section className="section-block">
       <div className="container-page">
         <SectionHeading index="01" eyebrow="ABOUT" title="About Me" />
 
-        <Reveal className="mt-10 md:mt-12">
-          <p className="max-w-3xl text-[1.375rem] font-medium leading-[1.4] tracking-[-0.015em] text-foreground md:text-[1.75rem]">
+        <div className="mt-10 md:mt-12">
+          <p className="max-w-3xl font-display text-[1.625rem] leading-[1.3] tracking-[-0.015em] text-foreground md:text-[2.125rem]">
             Hi, I&rsquo;m Deeya &mdash; a software developer from Nepal who
             enjoys turning ideas into practical, reliable software.
           </p>
@@ -49,40 +47,31 @@ export default function About() {
                 documenting what I&rsquo;ve learned along the way.
               </p>
 
-              <p className="!mt-8 border-l-2 border-primary pl-5 font-display text-lg font-medium tracking-[-0.01em] text-foreground">
+              <p className="!mt-8 text-lg font-medium tracking-[-0.01em] text-foreground">
                 One step, one project, one problem at a time.
               </p>
             </div>
 
-            <aside className="space-y-4 lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start">
-              <div
-                onPointerMove={trackPointer}
-                className="spotlight card card-hover p-6"
-              >
-                <p className="eyebrow text-muted-foreground">
+            <aside className="lg:sticky lg:top-8 lg:self-start">
+              <div className="border-t border-border py-6">
+                <h3 className="font-sans text-lg font-semibold tracking-[-0.015em]">
                   Currently exploring
-                </p>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
                   That curiosity led me toward:
                 </p>
-
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-medium">
                   {exploring.map((item) => (
-                    <li key={item} className="chip chip-accent">
-                      {item}
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
 
-              <div
-                onPointerMove={trackPointer}
-                className="spotlight card card-hover bg-secondary/60 p-6 shadow-none"
-              >
-                <p className="eyebrow">The goal</p>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <div className="border-t border-border pt-6 lg:border-b lg:pb-6">
+                <h3 className="font-sans text-lg font-semibold tracking-[-0.015em]">
+                  The goal
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
                   To become an engineer who understands not just how to build an
                   application, but also how to deploy it, operate it, automate
                   it, and keep it reliable.
@@ -90,7 +79,7 @@ export default function About() {
               </div>
             </aside>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
