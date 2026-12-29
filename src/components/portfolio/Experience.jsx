@@ -2,7 +2,7 @@ import SectionHeading from "../shared/SectionHeading";
 
 const roles = [
   {
-    title: "Junior .NET Developer",
+    title: ".NET Developer",
     company: "Solveetech Solutions",
     location: "Kathmandu, Nepal",
     current: true,
