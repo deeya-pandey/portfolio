@@ -9,6 +9,7 @@ import e2eimage from "../../assets/images/projects/e2e.webp";
 
 // To show a screenshot for a project, drop the image in
 // src/assets/images/projects/, import it above and set `image`.
+// Set `isIllustration` when the image is a drawing, not a real screenshot.
 // For mobile apps, list phone screenshots under `screens` instead.
 const projects = [
   {
@@ -19,7 +20,9 @@ const projects = [
     type: "Professional Work",
     url: "e2edemo.solveetech.com",
     image: e2eimage,
-    imageAlt: "E2E learning management system dashboard",
+    imageAlt:
+      "Illustration of the E2E dashboard: a student’s journey from enrollment to exit, with student and staff totals",
+    isIllustration: true,
   },
   {
     title: "Interactive Grand Opening Landing Page",
@@ -61,13 +64,18 @@ const projects = [
 
 const filters = ["All", "Professional Work", "Academic Work"];
 
+function imageLabel(project) {
+  if (project.isIllustration) return "illustration";
+  return project.screens ? "screenshots" : "full screenshot";
+}
+
 /** Clickable screenshot, or a pair of phone screens for mobile apps. */
 function ProjectPreview({ project, onOpen }) {
   return (
     <button
       type="button"
       onClick={() => onOpen(project)}
-      aria-label={`Open ${project.screens ? "screenshots" : "full screenshot"} of ${project.title}`}
+      aria-label={`Open ${imageLabel(project)} of ${project.title}`}
       className="project-media block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md border border-border bg-secondary transition-colors duration-200 hover:border-border-strong"
     >
       {project.screens ? (
@@ -139,7 +147,11 @@ function ProjectDetails({ project, onOpen }) {
 
       <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-[0.9375rem] font-medium">
         <button type="button" onClick={() => onOpen(project)} className={linkStyle}>
-          {project.screens ? "View screens" : "View full page"}
+          {project.isIllustration
+            ? "View illustration"
+            : project.screens
+              ? "View screens"
+              : "View full page"}
         </button>
         {project.github ? (
           <a
@@ -174,7 +186,7 @@ function Lightbox({ project, onClose }) {
         // A click on the backdrop lands on the <dialog> itself.
         if (event.target === event.currentTarget) dialogRef.current.close();
       }}
-      aria-label={`${project.title} screenshot`}
+      aria-label={`${project.title} ${imageLabel(project)}`}
       className="fade-in m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
     >
       <div className="pop-in flex max-h-[92vh] flex-col">

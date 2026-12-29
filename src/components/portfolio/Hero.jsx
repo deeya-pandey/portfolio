@@ -31,7 +31,7 @@ export default function Hero() {
 
         <div className="hero-from-right mx-auto max-w-[34rem] lg:mx-0">
           <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">
-            I&rsquo;m a Junior .NET Developer from Nepal with hands-on experience
+            I&rsquo;m a .NET Developer from Nepal with hands-on experience
             building and maintaining web applications using .NET, React,
             Next.js, and SQL Server.
           </p>

@@ -1,5 +1,5 @@
 const facts = [
-  ["Currently", "Junior .NET Developer, Solveetech Solutions"],
+  ["Currently", ".NET Developer, Solveetech Solutions"],
   ["Based in", "Kathmandu, Nepal"],
   ["Exploring", "Linux, Docker, Azure and DevOps"],
 ];
