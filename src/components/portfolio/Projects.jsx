@@ -52,13 +52,6 @@ const projects = [
     title: "Fixitup — On-Demand Service Platform",
     description:
       "A final-year group project: a mobile platform that connects customers in Nepal with nearby verified service providers — electricians, plumbers, cleaners and more. Customers post instant or scheduled requests, providers respond with price offers, and both sides negotiate before confirming a booking.",
-    contributions: [
-      "User registration, email verification and login flow",
-      "Forgot and reset password",
-      "User profile update API, including old profile image cleanup",
-      "Khalti payment integration",
-      "Admin panel service request and category management",
-    ],
     technologies: ["Express.js", "Prisma", "PostgreSQL", "React Native", "Next.js"],
     type: "Academic Work",
     screens: [
@@ -71,7 +64,7 @@ const projects = [
         alt: "Fixitup sign-in screen with email, password and Google sign-in",
       },
     ],
-    github: "https://github.com/Shivean/On-Demand-Service-Platform",
+    url: "https://fixit-up.vercel.app/",
   },
 ];
 
