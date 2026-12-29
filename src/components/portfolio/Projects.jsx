@@ -6,6 +6,7 @@ import jamyoImage from "../../assets/images/projects/jamyo.webp";
 import fixitupDashboardImage from "../../assets/images/projects/ondemand1.png";
 import fixitupSignInImage from "../../assets/images/projects/ondemand2.jpeg";
 import e2eimage from "../../assets/images/projects/e2e.webp";
+import ecommerceImage from "../../assets/images/projects/ecommerce.png";
 
 // To show a screenshot for a project, drop the image in
 // src/assets/images/projects/, import it above and set `image`.
@@ -24,6 +25,18 @@ const projects = [
       "Illustration of the E2E dashboard: a student’s journey from enrollment to exit, with student and staff totals",
     isIllustration: true,
   },
+  {
+  title: "E-commerce Platform",
+  description:
+    "A full-featured e-commerce platform built for online shopping and business operations. Contributed to backend development, application features, bug fixes, and payment gateway integrations",
+  technologies: [".NET", "Next.js", "SQL Server"],
+  type: "Professional Work",
+  url: "kafuche.solveetech.com",
+  image: ecommerceImage,
+  imageAlt:
+    "Illustration of an e-commerce platform featuring product listings, shopping cart, order management, and payment functionality",
+  isIllustration: true,
+},
   {
     title: "Interactive Grand Opening Landing Page",
     description:
